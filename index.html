@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Station — Weather Readout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="station">
+  <div class="station-head">
+    <span><span class="dot"></span>Live Station</span>
+    <span id="clock">--:--:--</span>
+  </div>
+
+  <div class="search-row">
+    <input id="cityInput" type="text" placeholder="Enter city name…" autocomplete="off">
+    <button id="searchBtn">Read</button>
+  </div>
+  <div class="locate-line">
+    Or <button id="locateBtn">use current location</button>
+  </div>
+
+  <div id="content">
+    <div class="status-msg">Search a city or use your location to take a reading.</div>
+  </div>
+
+  <div class="station-foot">DATA — OPEN-METEO.COM</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

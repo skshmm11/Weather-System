@@ -1,0 +1,247 @@
+:root{
+  --ink-900:#0B1420;
+  --ink-800:#141F2E;
+  --panel:#1C2A3A;
+  --panel-line:#2C3F54;
+  --cloud:#EDEEF0;
+  --cloud-dim:#9FAEBE;
+  --amber:#E8A33D;
+  --teal:#4FA8A0;
+  --alert:#D65F5F;
+  --radius:2px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -10%, #24405c 0%, transparent 60%),
+    linear-gradient(180deg, var(--ink-900) 0%, #0d1620 100%);
+  font-family:'Space Grotesk', sans-serif;
+  color:var(--cloud);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px 16px;
+}
+
+.station{
+  width:100%;
+  max-width:480px;
+  border:1px solid var(--panel-line);
+  background:var(--panel);
+  border-radius:var(--radius);
+  box-shadow:0 40px 80px -40px rgba(0,0,0,0.7);
+  overflow:hidden;
+  position:relative;
+}
+
+/* top strip: instrument label */
+.station-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 18px;
+  border-bottom:1px solid var(--panel-line);
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--cloud-dim);
+}
+.station-head .dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--teal);
+  display:inline-block;
+  margin-right:8px;
+  box-shadow:0 0 8px var(--teal);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1;}
+  50%{opacity:0.35;}
+}
+
+/* search */
+.search-row{
+  display:flex;
+  border-bottom:1px solid var(--panel-line);
+}
+.search-row input{
+  flex:1;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:var(--cloud);
+  font-family:'JetBrains Mono', monospace;
+  font-size:14px;
+  padding:16px 18px;
+  letter-spacing:0.02em;
+}
+.search-row input::placeholder{color:var(--cloud-dim);}
+.search-row button{
+  background:var(--amber);
+  color:var(--ink-900);
+  border:none;
+  padding:0 22px;
+  font-family:'JetBrains Mono', monospace;
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:filter 0.15s ease;
+}
+.search-row button:hover{filter:brightness(1.1);}
+.search-row button:active{filter:brightness(0.9);}
+.search-row button:disabled{opacity:0.5;cursor:default;}
+
+/* geolocate line */
+.locate-line{
+  padding:10px 18px;
+  border-bottom:1px solid var(--panel-line);
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  color:var(--cloud-dim);
+}
+.locate-line button{
+  background:none;
+  border:none;
+  color:var(--teal);
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:0.05em;
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  padding:0;
+}
+
+/* main readout */
+.readout{
+  padding:34px 18px 24px;
+  text-align:center;
+  position:relative;
+  min-height:210px;
+}
+.readout .place{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--cloud-dim);
+  margin-bottom:6px;
+}
+.readout .temp{
+  font-size:88px;
+  font-weight:600;
+  line-height:1;
+  letter-spacing:-0.03em;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  gap:4px;
+}
+.readout .temp .unit{
+  font-size:28px;
+  font-weight:500;
+  color:var(--amber);
+  margin-top:10px;
+}
+.readout .condition{
+  font-size:15px;
+  color:var(--cloud-dim);
+  margin-top:6px;
+  font-family:'JetBrains Mono', monospace;
+  letter-spacing:0.04em;
+}
+.readout .icon{
+  margin:14px auto 4px;
+  width:64px;
+  height:64px;
+}
+
+.status-msg{
+  padding:60px 18px;
+  text-align:center;
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  color:var(--cloud-dim);
+  letter-spacing:0.05em;
+}
+.status-msg.error{color:var(--alert);}
+
+/* gauge grid */
+.gauges{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  border-top:1px solid var(--panel-line);
+}
+.gauge{
+  padding:16px 10px;
+  text-align:center;
+  border-right:1px solid var(--panel-line);
+}
+.gauge:last-child{border-right:none;}
+.gauge .g-label{
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--cloud-dim);
+  margin-bottom:6px;
+}
+.gauge .g-val{
+  font-family:'JetBrains Mono', monospace;
+  font-size:18px;
+  font-weight:700;
+  color:var(--cloud);
+}
+.gauge .g-val span{
+  font-size:11px;
+  color:var(--amber);
+  font-weight:400;
+  margin-left:2px;
+}
+
+/* forecast strip */
+.forecast{
+  display:flex;
+  overflow-x:auto;
+  border-top:1px solid var(--panel-line);
+  padding:14px 10px;
+  gap:4px;
+}
+.forecast::-webkit-scrollbar{height:4px;}
+.forecast::-webkit-scrollbar-thumb{background:var(--panel-line);}
+.fday{
+  flex:0 0 auto;
+  min-width:60px;
+  text-align:center;
+  padding:8px 4px;
+}
+.fday .fd-name{
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--cloud-dim);
+  margin-bottom:6px;
+}
+.fday svg{width:26px;height:26px;margin-bottom:4px;}
+.fday .fd-hi{font-family:'JetBrains Mono', monospace;font-size:13px;font-weight:700;color:var(--cloud);}
+.fday .fd-lo{font-family:'JetBrains Mono', monospace;font-size:12px;color:var(--cloud-dim);margin-left:4px;}
+
+.station-foot{
+  padding:10px 18px;
+  border-top:1px solid var(--panel-line);
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  color:var(--cloud-dim);
+  letter-spacing:0.06em;
+  text-align:center;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .station-head .dot{animation:none;}
+}
